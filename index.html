@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Cetak PCB</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#5f2cff,#1fa2ff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box {
+  background:#fff;
+  padding:25px;
+  width:360px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+h2 { text-align:center; }
+input,button {
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+}
+button {
+  background:#5f2cff;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+.hasil {
+  background:#f3f3f3;
+  padding:10px;
+  margin-top:10px;
+  border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Kalkulator Cetak PCB</h2>
+
+<input type="number" id="p" placeholder="Panjang (cm)">
+<input type="number" id="l" placeholder="Lebar (cm)">
+<input type="number" id="j" placeholder="Jumlah">
+
+<button onclick="hitung()">Hitung</button>
+
+<div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+function hitung(){
+ let p = document.getElementById("p").value;
+ let l = document.getElementById("l").value;
+ let j = document.getElementById("j").value;
+ if(!p || !l || !j){
+   alert("Lengkapi data!");
+   return;
+ }
+ let luas = p * l;
+ let harga = 500; // harga per cm2
+ let total = luas * harga * j;
+ document.getElementById("hasil").innerHTML =
+   "Luas PCB: "+luas+" cm²<br>"+
+   "Total Harga: <b>Rp "+total.toLocaleString()+"</b>";
+}
+</script>
+
+</body>
+</html>
